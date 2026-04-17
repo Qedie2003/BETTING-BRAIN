@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about users and tipsters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "tipster"] },
+        "bio": { "type": "string" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "winRatio": { "type": "number", "description": "Percentage of won tips" },
+        "profitability": { "type": "number", "description": "Net units profit/loss" },
+        "totalTips": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "displayName"]
+    },
+    "Tip": {
+      "title": "Betting Tip",
+      "description": "A betting code or tip shared by a tipster.",
+      "type": "object",
+      "properties": {
+        "tipsterId": { "type": "string" },
+        "tipsterName": { "type": "string" },
+        "code": { "type": "string", "description": "Betting code (e.g., Betpawa code)" },
+        "company": { "type": "string", "description": "Betting company name" },
+        "odds": { "type": "number" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "won", "lost"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "commentsCount": { "type": "number" }
+      },
+      "required": ["tipsterId", "code", "company", "status", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comments on tips.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhotoURL": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "System or user notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["new_tip", "new_follower", "new_message", "status_change"] },
+        "fromId": { "type": "string" },
+        "fromName": { "type": "string" },
+        "data": { "type": "object" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "read", "createdAt"]
+    },
+    "Message": {
+      "title": "Direct Message",
+      "description": "One-to-one message between users.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "recipientId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and tipster records."
+    },
+    "/tips/{tipId}": {
+      "schema": "Tip",
+      "description": "Shared betting tips."
+    },
+    "/tips/{tipId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments on a relative tip."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat room messages."
+    },
+    "/followers/{followId}": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "followerId": { "type": "string" },
+          "followingId": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "description": "Follow relationships."
+    }
+  }
+}

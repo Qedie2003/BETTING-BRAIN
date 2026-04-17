@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0A0A0C;
+  --color-surface: #141418;
+  --color-surface-light: #1C1C22;
+  --color-accent: #00FF88;
+  --color-accent-muted: #00CC6D;
+  --color-text-dim: #94949E;
+  --color-border: #2D2D35;
+  --color-danger: #FF4B4B;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: #E4E4E7;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
